@@ -37,6 +37,32 @@ TODO: 現在のマージはマージ対象をリストの先頭から2つずつ�
 しかし、最後の一つを残すか先頭を残すかを適宜変えることでより効率よくマージできる。
 `[a, b, c, d, e] -> [ab, cd, e] -> [ab, cde] -> [abcde]`
 
+## 過去の手法
+
+### AsciiFileInvertedIndex
+
+([code](https://github.com/stn/pysearchlite/blob/v0.3.4/pysearchlite/inverted_index.py#L197))
+
+インデックスを term \t id1,id2,id3 の文字列の形式で記録する。
+
+起動時に各termを読み込み、id列の先頭へのfile positionをdictに記憶する。
+
+検索時には検索語に対するfile positionへseekし、そこからreadline（）を呼び出して読み込む。
+
+### SortBasedInvertedIndex
+
+(
+[code](https://github.com/stn/pysearchlite/blob/v0.3.4/pysearchlite/inverted_index.py#L245)
+|
+[Blocked sort-based indexing](https://nlp.stanford.edu/IR-book/html/htmledition/blocked-sort-based-indexing-1.html)
+)
+
+正確には、Blocked sort-based indexingはメモリー内にterm docidの列を記憶し、メモリー制限に達したときにtermでソートし、term->docidの列を出力するというものである。
+
+ここでは、単純にterm docidをファイルに出力していき、すべて読み込み終わったらsortコマンドでソートしてからterm->docidを生成するということを行った。
+
+しかし、termが全くソートされずに出力されているため、sortが $O(T log T)$ 時間かかり、実用的ではなかった。
+
 
 ## Incremental Update
 
