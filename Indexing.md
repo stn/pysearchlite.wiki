@@ -37,9 +37,9 @@ TODO: 現在のマージはマージ対象をリストの先頭から2つずつ�
 しかし、最後の一つを残すか先頭を残すかを適宜変えることでより効率よくマージできる。
 `[a, b, c, d, e] -> [ab, cd, e] -> [ab, cde] -> [abcde]`
 
-## 過去の手法
+### 過去の手法
 
-### AsciiFileInvertedIndex
+#### AsciiFileInvertedIndex
 
 ([code](https://github.com/stn/pysearchlite/blob/v0.3.4/pysearchlite/inverted_index.py#L197))
 
@@ -49,7 +49,7 @@ TODO: 現在のマージはマージ対象をリストの先頭から2つずつ�
 
 検索時には検索語に対するfile positionへseekし、そこからreadline（）を呼び出して読み込む。
 
-### SortBasedInvertedIndex
+#### SortBasedInvertedIndex
 
 (
 [code](https://github.com/stn/pysearchlite/blob/v0.3.4/pysearchlite/inverted_index.py#L245)
